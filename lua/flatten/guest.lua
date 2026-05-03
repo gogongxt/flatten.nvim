@@ -34,6 +34,7 @@ local function send_files(files, stdin, quickfix)
   local config = require("flatten").config
 
   local force_block = vim.g.flatten_wait ~= nil
+    or vim.env.NVIM_FLATTEN_WAIT ~= nil
     or config.hooks.should_block(vim.v.argv)
 
   local server = vim.fn.fnameescape(vim.v.servername)

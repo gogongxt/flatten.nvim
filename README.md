@@ -80,6 +80,8 @@ Force blocking for a file:
 ```bash
 # with a custom block handler, you can use `nvim -b file1 file2`
 nvim --cmd 'let g:flatten_wait=1' file1
+# or via environment variable
+NVIM_FLATTEN_WAIT=1 nvim file1
 ```
 
 Open files in diff mode:
@@ -93,6 +95,9 @@ Enable blocking for `$VISUAL`:
 ```bash
 # with a custom block handler, you can use `export VISUAL="nvim -b"`
 export VISUAL="nvim --cmd 'let g:flatten_wait=1'" # allows edit-exec <C-x><C-e>
+# or via environment variable
+export NVIM_FLATTEN_WAIT=1
+export VISUAL="nvim" # allows edit-exec <C-x><C-e>
 ```
 
 Enable manpage formatting:
